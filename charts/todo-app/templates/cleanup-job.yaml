@@ -19,6 +19,9 @@ spec:
   backoffLimit: 2
   activeDeadlineSeconds: 120
   template:
+    metadata:
+      labels:
+        {{- include "todo-app.labels" . | nindent 8 }}
     spec:
       serviceAccountName: env-cleanup
       restartPolicy: Never
