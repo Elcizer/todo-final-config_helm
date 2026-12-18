@@ -1,17 +1,19 @@
-# App of Apps: argocd/ 폴더(Project + ApplicationSet)를 Argo CD 가 스스로 관리
+# App of Apps: 시험용 ApplicationSet을 Argo CD에서 관리
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: todo-root
   namespace: argocd
+  labels:
+    student-id: "20221762"
 spec:
   project: default
   source:
-    repoURL: https://github.com/cstpeace0191/todo-app-claude-agent-config_helm.git
+    repoURL: https://github.com/Elcizer/todo-final-config_helm.git
     targetRevision: main
     path: argocd
     directory:
-      exclude: '{root-app.yaml,notifications-cm.yaml}'   # 알림 ConfigMap 은 선택 사항이라 직접 apply
+      include: applicationset.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
