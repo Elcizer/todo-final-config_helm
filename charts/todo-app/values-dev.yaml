@@ -1,7 +1,7 @@
 environment: dev
 image:
   repository: asia-northeast3-docker.pkg.dev/project-c95a699d-f501-481e-846/kyunghalee-repo/todo-gemini-agent-final
-  tag: "final-20221762@sha256:b6b4ccd1692a2c49fe92957dc3143c4e8c9901050a83c70e35df73e2311d45b2"
+  tag: "6d944690566a769ea884dd37a843b287122b4b42@sha256:dc922ec0ef481f409826bba2a6f55eed3b94d356393b8266cd61edee6a0b6b39"
 autoscaling:
   enabled: false
 service:
